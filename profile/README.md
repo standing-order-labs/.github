@@ -11,9 +11,9 @@ We build Soroban smart contracts and tooling that let merchants publish subscrip
 Pull-based recurring payments for any SEP-41 token: subscriptions, memberships, rent and payroll.
 
 - `subscription-manager` Soroban contract with tests and CI
-- Live on Stellar testnet: [`CC35ZGUDYXYVX3JLP4WK5SS4WTTY45ZLI6V53YY7DFOTJACCK5BTN56D`](https://stellar.expert/explorer/testnet/contract/CC35ZGUDYXYVX3JLP4WK5SS4WTTY45ZLI6V53YY7DFOTJACCK5BTN56D)
+- Live on Stellar testnet: [`CCBRIU3PTRLFZIE7FH2FNEW4L4TXZUIZZYDIC4WY67NT6ECLVGFOO25I`](https://stellar.expert/explorer/testnet/contract/CCBRIU3PTRLFZIE7FH2FNEW4L4TXZUIZZYDIC4WY67NT6ECLVGFOO25I)
 - TypeScript keeper bot in [`apps/keeper`](https://github.com/standing-order-labs/standing-order/tree/main/apps/keeper)
-- In progress: TypeScript SDK (`packages/sdk`) and a Next.js demo with Freighter (`apps/web`)
+- TypeScript SDK (`packages/sdk`), React hooks (`packages/react`) and a Next.js demo with Freighter (`apps/web`)
 - Not audited yet. Please don't use it with real funds
 
 ## What makes it different
