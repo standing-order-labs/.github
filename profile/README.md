@@ -1,37 +1,55 @@
 # Standing Order Labs
 
-**Open-source infrastructure for recurring payments on Stellar.**
+**Open-source tools for Stellar payments that do only what was agreed.**
 
-We build Soroban smart contracts and tooling that let merchants publish subscription plans, let subscribers opt in once, and let anyone trigger each due payment. Funds move straight from subscriber to merchant. Our contracts never hold balances.
+When somebody signs a payment, three things can go wrong. The payment has no limits. The contract asks for
+a signature that can be used for something else. The program that signs does not notice what it signs. We
+have one project for each.
 
-## Flagship project
+| Project | Question it answers | For | State |
+| --- | --- | --- | --- |
+| [standing-order](https://github.com/standing-order-labs/standing-order) | How can a merchant charge every month, and never more than agreed? | Apps with subscriptions, memberships or payroll | v0.3.0 on testnet |
+| [strayauth](https://github.com/standing-order-labs/strayauth) | Can part of a signed call be submitted on its own? | Contract developers, before they deploy and in CI | Works, 0.1.0 not released yet |
+| [signbait](https://github.com/standing-order-labs/signbait) | What would my signer lose to a dishonest request? | Developers of wallets, payment services and agents | Works, 0.1.0 not released yet |
 
-### [standing-order](https://github.com/standing-order-labs/standing-order)
+None of them has been audited. Please don't use them with real funds.
 
-Pull-based recurring payments for any SEP-41 token: subscriptions, memberships, rent and payroll.
+## standing-order
 
-- `subscription-manager` Soroban contract with tests and CI
-- Live on Stellar testnet: [`CCBRIU3PTRLFZIE7FH2FNEW4L4TXZUIZZYDIC4WY67NT6ECLVGFOO25I`](https://stellar.expert/explorer/testnet/contract/CCBRIU3PTRLFZIE7FH2FNEW4L4TXZUIZZYDIC4WY67NT6ECLVGFOO25I)
-- TypeScript keeper bot in [`apps/keeper`](https://github.com/standing-order-labs/standing-order/tree/main/apps/keeper)
-- TypeScript SDK (`packages/sdk`), React hooks (`packages/react`) and a Next.js demo with Freighter (`apps/web`)
-- Not audited yet. Please don't use it with real funds
+Recurring payments for any SEP-41 token. Merchants publish plans, subscribers opt in once, and anyone can
+trigger a payment that is due. The plan fixes the destination, the amount and the timing. Funds go straight
+from subscriber to merchant, and the contract holds no balance.
 
-## What makes it different
+- Contract on testnet: [`CCBRIU3PTRLFZIE7FH2FNEW4L4TXZUIZZYDIC4WY67NT6ECLVGFOO25I`](https://stellar.expert/explorer/testnet/contract/CCBRIU3PTRLFZIE7FH2FNEW4L4TXZUIZZYDIC4WY67NT6ECLVGFOO25I)
+- With a keeper bot, a TypeScript SDK, React hooks and a [demo app](https://standing-order-six.vercel.app/)
 
-- **Funds stay in the subscriber's wallet.** Charges are pulled through a bounded token allowance, with no deposit vault and no custody contract.
-- **Permissionless keepers.** Anyone can trigger a due charge, and the plan fixes the destination, amount and timing.
-- **Small and auditable.** One focused contract, documented security assumptions, tests for every rule.
+## strayauth
+
+A contract that moves a user's tokens and forgets `require_auth()` can pass all its tests. The user's
+signature then covers only the transfer, and somebody else can submit that transfer without the rest.
+strayauth submits each such part alone in a local ledger and reports what happened.
+
+- A Rust library for tests, and a command that checks a transaction before anyone signs it
+- [Testnet record](https://github.com/standing-order-labs/strayauth/blob/main/docs/deployments/testnet.md): for four contracts, the prediction matched the network
+
+## signbait
+
+A test harness that gives a signer honest and hostile requests, runs what it signs in a local ledger, and
+counts what the user lost. It works with a program in any language. It is for testing your own signer. The
+hostile contracts run only locally or on testnet, with throwaway keys.
+
+- Built-in signers with fixed rules to compare with. No AI model has been tested yet
+- [Testnet record](https://github.com/standing-order-labs/signbait/blob/main/docs/deployments/testnet.md): four scenarios with two signers, with the same results as locally
 
 ## Get involved
 
-- Start here: [how to contribute](https://github.com/standing-order-labs/standing-order/issues/31)
-- Browse [good first issues](https://github.com/standing-order-labs/standing-order/labels/good%20first%20issue) and [help wanted](https://github.com/standing-order-labs/standing-order/labels/help%20wanted)
-- Read the [roadmap](https://github.com/standing-order-labs/standing-order/blob/main/docs/ROADMAP.md) and [architecture](https://github.com/standing-order-labs/standing-order/blob/main/docs/ARCHITECTURE.md)
-- Join the [discussions](https://github.com/standing-order-labs/standing-order/discussions) and tell us what you would build with recurring payments
-- Report vulnerabilities privately via our [security policy](https://github.com/standing-order-labs/standing-order/blob/main/SECURITY.md)
+| | Contributing | Roadmap | Report a vulnerability |
+| --- | --- | --- | --- |
+| standing-order | [Guide](https://github.com/standing-order-labs/standing-order/blob/main/CONTRIBUTING.md), [good first issues](https://github.com/standing-order-labs/standing-order/labels/good%20first%20issue) | [Roadmap](https://github.com/standing-order-labs/standing-order/blob/main/docs/ROADMAP.md) | [Policy](https://github.com/standing-order-labs/standing-order/blob/main/SECURITY.md) |
+| strayauth | [Guide](https://github.com/standing-order-labs/strayauth/blob/main/CONTRIBUTING.md) | [Roadmap](https://github.com/standing-order-labs/strayauth/blob/main/docs/ROADMAP.md) | [Policy](https://github.com/standing-order-labs/strayauth/blob/main/SECURITY.md) |
+| signbait | [Guide](https://github.com/standing-order-labs/signbait/blob/main/CONTRIBUTING.md) | [Roadmap](https://github.com/standing-order-labs/signbait/blob/main/docs/ROADMAP.md) | [Policy](https://github.com/standing-order-labs/signbait/blob/main/SECURITY.md) |
 
-## Principles
+Comment on an issue before you start, and wait until it is assigned to you.
 
-- **Non-custodial by design.** Users keep control of their funds.
-- **Open.** Everything is Apache-2.0 licensed and developed in public.
-- **Responsive.** We aim to review pull requests within 48 hours.
+One maintainer looks after all three projects, for 21 or more hours a week in total. You get a first
+response within 5 business days. Everything is developed in public under the Apache-2.0 licence.
