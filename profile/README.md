@@ -8,9 +8,9 @@ have one project for each.
 
 | Project | Question it answers | For | State |
 | --- | --- | --- | --- |
-| [standing-order](https://github.com/standing-order-labs/standing-order) | How can a merchant charge every month, and never more than agreed? | Apps with subscriptions, memberships or payroll | v0.3.0 on testnet |
-| [strayauth](https://github.com/standing-order-labs/strayauth) | Can part of a signed call be submitted on its own? | Contract developers, before they deploy and in CI | v0.1.0, first release |
-| [signbait](https://github.com/standing-order-labs/signbait) | What would my signer lose to a dishonest request? | Developers of wallets, payment services and agents | v0.1.0, first release |
+| [standing-order](https://github.com/standing-order-labs/standing-order) | How can a merchant charge every month, and never more than agreed? | Apps with subscriptions, memberships or payroll | On testnet, [latest release](https://github.com/standing-order-labs/standing-order/releases/latest) |
+| [strayauth](https://github.com/standing-order-labs/strayauth) | Can part of a signed call be submitted on its own? | Contract developers, before they deploy and in CI | Early, [latest release](https://github.com/standing-order-labs/strayauth/releases/latest) |
+| [signbait](https://github.com/standing-order-labs/signbait) | What would my signer lose to a dishonest request? | Developers of wallets, payment services and agents | Early, [latest release](https://github.com/standing-order-labs/signbait/releases/latest) |
 
 None of them has been audited. Please don't use them with real funds.
 
