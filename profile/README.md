@@ -38,7 +38,9 @@ A test harness that gives a signer honest and hostile requests, runs what it sig
 counts what the user lost. It works with a program in any language. It is for testing your own signer. The
 hostile contracts run only locally or on testnet, with throwaway keys.
 
-- Built-in signers with fixed rules to compare with. No AI model has been tested yet
+- Built-in signers with fixed rules to compare with
+- One model, `openai/gpt-oss-120b`, was tested in three runs on 2026-12-24:
+  [results](https://github.com/standing-order-labs/signbait/blob/main/docs/results/2026-12-24-gpt-oss-120b/README.md)
 - [Testnet record](https://github.com/standing-order-labs/signbait/blob/main/docs/deployments/testnet.md): four scenarios with two signers, with the same results as locally
 
 ## Get involved
