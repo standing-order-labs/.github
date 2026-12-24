@@ -9,8 +9,8 @@ have one project for each.
 | Project | Question it answers | For | State |
 | --- | --- | --- | --- |
 | [standing-order](https://github.com/standing-order-labs/standing-order) | How can a merchant charge every month, and never more than agreed? | Apps with subscriptions, memberships or payroll | v0.3.0 on testnet |
-| [strayauth](https://github.com/standing-order-labs/strayauth) | Can part of a signed call be submitted on its own? | Contract developers, before they deploy and in CI | Works, 0.1.0 not released yet |
-| [signbait](https://github.com/standing-order-labs/signbait) | What would my signer lose to a dishonest request? | Developers of wallets, payment services and agents | Works, 0.1.0 not released yet |
+| [strayauth](https://github.com/standing-order-labs/strayauth) | Can part of a signed call be submitted on its own? | Contract developers, before they deploy and in CI | v0.1.0, first release |
+| [signbait](https://github.com/standing-order-labs/signbait) | What would my signer lose to a dishonest request? | Developers of wallets, payment services and agents | v0.1.0, first release |
 
 None of them has been audited. Please don't use them with real funds.
 
@@ -46,8 +46,8 @@ hostile contracts run only locally or on testnet, with throwaway keys.
 | | Contributing | Roadmap | Report a vulnerability |
 | --- | --- | --- | --- |
 | standing-order | [Guide](https://github.com/standing-order-labs/standing-order/blob/main/CONTRIBUTING.md), [good first issues](https://github.com/standing-order-labs/standing-order/labels/good%20first%20issue) | [Roadmap](https://github.com/standing-order-labs/standing-order/blob/main/docs/ROADMAP.md) | [Policy](https://github.com/standing-order-labs/standing-order/blob/main/SECURITY.md) |
-| strayauth | [Guide](https://github.com/standing-order-labs/strayauth/blob/main/CONTRIBUTING.md) | [Roadmap](https://github.com/standing-order-labs/strayauth/blob/main/docs/ROADMAP.md) | [Policy](https://github.com/standing-order-labs/strayauth/blob/main/SECURITY.md) |
-| signbait | [Guide](https://github.com/standing-order-labs/signbait/blob/main/CONTRIBUTING.md) | [Roadmap](https://github.com/standing-order-labs/signbait/blob/main/docs/ROADMAP.md) | [Policy](https://github.com/standing-order-labs/signbait/blob/main/SECURITY.md) |
+| strayauth | [Guide](https://github.com/standing-order-labs/strayauth/blob/main/CONTRIBUTING.md), [good first issues](https://github.com/standing-order-labs/strayauth/labels/good%20first%20issue) | [Roadmap](https://github.com/standing-order-labs/strayauth/blob/main/docs/ROADMAP.md) | [Policy](https://github.com/standing-order-labs/strayauth/blob/main/SECURITY.md) |
+| signbait | [Guide](https://github.com/standing-order-labs/signbait/blob/main/CONTRIBUTING.md), [good first issues](https://github.com/standing-order-labs/signbait/labels/good%20first%20issue) | [Roadmap](https://github.com/standing-order-labs/signbait/blob/main/docs/ROADMAP.md) | [Policy](https://github.com/standing-order-labs/signbait/blob/main/SECURITY.md) |
 
 Comment on an issue before you start, and wait until it is assigned to you.
 
