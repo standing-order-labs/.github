@@ -54,4 +54,4 @@ hostile contracts run only locally or on testnet, with throwaway keys.
 Comment on an issue before you start, and wait until it is assigned to you.
 
 One maintainer looks after all three projects, for 21 or more hours a week in total. You get a first
-response within 5 business days. Everything is developed in public under the Apache-2.0 licence.
+response within 24 to 48 hours. Everything is developed in public under the Apache-2.0 licence.
